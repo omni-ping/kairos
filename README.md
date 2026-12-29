@@ -21,6 +21,17 @@ Locked with SHA-256 checksums before execution in [`docs/PRE_REGISTRATION.md`](d
 - **Kairos vs. Grok (blind):** `+0.09 pp` (`95%` cluster-bootstrap CI `[-0.85, +1.04] pp`, McNemar `p = 1.0`, non-inferiority PASS), **`−157.8 ms` faster joint mean dead air** and **`−106.0 ms` faster joint median dead air** (`n = 767`, paired Wilcoxon `p = 1.35e-28`).
 - **Kairos vs. OpenAI (blind):** **`+7.56 pp`** (`95%` CI `[+5.94, +9.27] pp`, `84` Kairos-only vs `4` OpenAI-only, exact McNemar `p = 1.58e-20`) and **`−36.3 ms` faster joint mean dead air** (`n = 710`).
 
+### Out-of-distribution external blind test (`Full-Duplex-Bench` `pause_handling`, `n = 137`, MIT)
+
+Zero-shot test of the exact frozen bundle on `zhaochenyang20/full-duplex-bench` (`v1.0/synthetic_pause_handling`, never seen in training; every clip has a mid-turn pause, `p50 = 1,420 ms`, `p90 = 2,260 ms`):
+
+| System | Pass Rate (`n = 137`) | Hold FCR | Turn FCR | Missed Turns | Joint Mean / p50 Dead Air |
+|---|---:|---:|---:|---:|---:|
+| **Kairos TurnNet v2.1 `r8` (Local CPU)** | **132 / 137 (96.35%)** | **1.46%** | **3.65%** | **0** | `1,496 / 1,256 ms` |
+| **xAI Grok Voice Realtime** | 125 / 137 (91.24%) | 3.65% | 8.76% | **0** | **`1,133 / 1,137 ms`** |
+
+- **Kairos vs. Grok (OOD):** **`+5.11 pp`** (`95%` CI `[+1.46, +9.49] pp`, **`8` Kairos-only vs `1` Grok-only**, **exact McNemar `p = 0.0391`**), trading `+119 ms` joint median dead air on synthetic TTS prosody for `2.4×` fewer mid-turn interruptions.
+
 ### Multi-hold & long-form validation (`eot500-val`, `n = 500`)
 
 Includes `150` multi-hold turns and `69` long-form `lk_en` turns (`1,500 ms` EOT windows). Reclassified from sealed to validation because its failure audit informed the `r8` late hold gate.

@@ -116,3 +116,21 @@ Executed after the Grok showdown under identical real-time streaming & checkpoin
   - `openai_gptrealtime21_semvad_eot500.json`: `516e927f2fb0e029d0744cfe31d18636bb08634ae2e9c8a9dc1fd5c1e282eb8a`
   - `openai_gptrealtime21_semvad_eot500.jsonl`: `80ee0ae6a3abea6a4f01eddbff9f591fdd359c4556522d1233e48ecb26cecf5a`
 
+---
+
+## 6. Out-of-Distribution External Blind Test: `Full-Duplex-Bench` `pause_handling` (`n = 137`, MIT)
+
+Zero-shot evaluation of the exact frozen `Kairos TurnNet v2.1 r8` bundle against `xAI Grok Voice Realtime` on all `137` clips from `zhaochenyang20/full-duplex-bench` (`v1.0/synthetic_pause_handling`, MIT license, never seen in training; every clip has a mid-turn pause with `p50 = 1,420 ms`, `p90 = 2,260 ms`, `max = 3,680 ms`, padded with `3,500 ms` trailing silence; clip list SHA-256 `864add1bd7d04a4311cc06b7968c665396b5d640bb53729b7c1bf06cde4d6e97`):
+
+| System (`fdb-pause-137`, `n = 137` OOD) | Pass Rate | Hold FCR | Turn FCR | Missed Turns | Joint Mean / p50 / p90 Dead Air (`n = 128`) |
+|---|---:|---:|---:|---:|---:|
+| **Kairos TurnNet v2.1 `r8` (Local CPU)** | **132 / 137 (96.35%)** | **2 / 137 (1.46%)** | **5 / 137 (3.65%)** | **0 (0.00%)** | `1,496 / 1,256 / 3,028 ms` |
+| **xAI Grok Voice Realtime** | 125 / 137 (91.24%) | 5 / 137 (3.65%) | 12 / 137 (8.76%) | **0 (0.00%)** | **`1,133 / 1,137 / 1,835 ms`** |
+
+- **Pass rate (`Kairos - Grok`):** **`+5.11 pp`** (`95%` bootstrap CI **`[+1.46, +9.49] pp`**), **`8` Kairos-only wins vs `1` Grok-only win** (`both_pass = 124`, `both_fail = 4`), **exact McNemar `p = 0.0391`** (statistically significant zero-shot OOD win).
+- **Latency tradeoff:** On these synthetic TTS voices, Grok committed faster (`−119 ms` joint median, `−363 ms` joint mean, Wilcoxon `p = 3.47e-8`), while Kairos traded tail latency for `2.4×` fewer mid-turn interruptions (`7` revocable prepares cancelled cleanly mid-turn).
+- **Artifact SHA-256s:**
+  - `kairos_r8__fdb-pause-137.json`: `7c36932cfe0bfb149d5ee974fbccd8410299db04c17440e49ec99d0e2d485a22`
+  - `grok_fdb137.json`: `285247670ea4144ee50d4c6fe4d27be20718bc3d253fa4a8fcc387fe1f8665f6`
+  - `grok_fdb137.jsonl`: `3bca5a945ca6bab1c0a3f7d4c5de8687ae123198e7d417e05fe8370005f9c437`
+
