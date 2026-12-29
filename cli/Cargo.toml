@@ -1,0 +1,33 @@
+[package]
+name = "turn-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kairos"
+path = "src/main.rs"
+
+[dependencies]
+turn-domain = { path = "../crates/turn-domain" }
+turn-ports = { path = "../crates/turn-ports" }
+turn-runtime = { path = "../crates/turn-runtime" }
+turn-adapters = { path = "../crates/turn-adapters", features = ["onnx", "live-mic"] }
+turn-eval = { path = "../crates/turn-eval" }
+anyhow = "1"
+async-trait = "0.1"
+clap = { version = "4", features = ["derive", "env", "string"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "time", "signal", "macros"] }
+tokio-tungstenite = "0.29"
+futures-util = { version = "0.3", default-features = false, features = ["sink","std"] }
+tokio-util = "0.7"
+reqwest = { version = "0.12", features = ["blocking"] }
+which = "8"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[dev-dependencies]
+sha2 = "0.10"
+tempfile = "3"

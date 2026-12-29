@@ -1,0 +1,22 @@
+[package]
+name = "turn-eval"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+turn-domain = { path = "../turn-domain" }
+turn-ports = { path = "../turn-ports" }
+turn-runtime = { path = "../turn-runtime" }
+turn-adapters = { path = "../turn-adapters" }
+anyhow = "1"
+async-trait = "0.1"
+hound = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+tokio-util = "0.7"
+tempfile = "3"
+reqwest = { version = "0.12", features = ["blocking"] }
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

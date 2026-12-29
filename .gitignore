@@ -1,0 +1,11 @@
+/target
+Cargo.lock
+.DS_Store
+__pycache__/
+*.log
+.cache/
+runs/
+fixtures/audio-cache/
+fixtures/**/*.wav
+fixtures/**/*.flac
+!fixtures/tiny-smoke/*.wav

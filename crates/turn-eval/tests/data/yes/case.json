@@ -1,0 +1,32 @@
+{
+  "id": "yes",
+  "category": "short_answer",
+  "source": {
+    "dataset": "livekit/eot-bench-data",
+    "split": "en/validation",
+    "upstream_id": "en__1137_55__user_turn_008",
+    "license": "cc-by-4.0",
+    "synthetic": false
+  },
+  "mix_recipe": null,
+  "audio_file": "audio.wav",
+  "duration_ms": 500,
+  "reference_transcript": "Yes.",
+  "conversation_history": [],
+  "checkpoints": [
+    {
+      "id": "eot",
+      "pause_start_ms": 300,
+      "pause_end_ms": 500,
+      "expected_action": "RESPOND",
+      "acceptable_window_ms": [
+        300,
+        500
+      ]
+    }
+  ],
+  "words": [],
+  "metadata": {
+    "edit": "LiveKit eot-bench-data, 1900\u20132400 ms excerpt, context removed. https://huggingface.co/datasets/livekit/eot-bench-data https://creativecommons.org/licenses/by/4.0/"
+  }
+}

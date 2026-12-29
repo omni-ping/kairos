@@ -1,0 +1,1 @@
+{"ok":false,"code":"budget_refused","error":"decision provider gemini-decisions refused: gemini-decisions: gemini-decisions budget exceeded: $0.5000 in 24h of $0 daily","skipped":[{"provider":"gemini-decisions","reason":"budget_refused","detail":"gemini-decisions budget exceeded: $0.5000 in 24h of $0 daily"}]}
