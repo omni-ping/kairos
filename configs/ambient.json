@@ -1,0 +1,48 @@
+{
+  "cost": [
+    [
+      0.0,
+      0.0,
+      8.0
+    ],
+    [
+      12.0,
+      0.0,
+      8.0
+    ],
+    [
+      12.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "base_wait": 1.5,
+  "slope": 4.2,
+  "step_wait_cost_slope": 3.0,
+  "max_silence_ms": 2200,
+  "rungs_ms": [
+    150,
+    300,
+    500,
+    700,
+    900,
+    1200,
+    1500,
+    2200
+  ],
+  "pause_history_scale": 0.7,
+  "pause_history_cap_ms": 600,
+  "pause_history_min_pauses": 1,
+  "pause_history_override_respond": 0.94,
+  "uncertain_ignore_max": 0.55,
+  "uncertain_ignore_min_respond": 0.2,
+  "prepare_window_min_ms": 80,
+  "prepare_window_max_ms": 300,
+  "prepare_window_fallback_ms": 260,
+  "prepare_confident_respond": 0.85,
+  "prepare_uncertain_respond": 0.55,
+  "hold_max_silence_ms": 3000,
+  "hold_gate_from_ms": 1500,
+  "require_respond_ge_wait": false,
+  "uncertain_ignore_max_with_prompt": 0.7
+}
